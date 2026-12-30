@@ -33,6 +33,7 @@ const s3Divider = document.getElementById("s3Divider");
 const s3Para1 = document.getElementById("s3Para1");
 const s3Para2 = document.getElementById("s3Para2");
 const s3Para3 = document.getElementById("s3Para3");
+const s3Para4 = document.getElementById("s3Para4");
 const s3SignatureWrap = document.getElementById("s3SignatureWrap");
 const s3Signature = document.getElementById("s3Signature");
 const readAgainBtn = document.getElementById("readAgainBtn");
@@ -48,14 +49,16 @@ let typingRunId = 0;
 
 // ===== ISI SURAT SCENE 3 =====
 const FINAL_LETTER_CONTENT = {
-  salutation: "Happy New Year, My Favorite Person!",
+  salutation: "Happy New Year, My Love!",
   para1:
-    "Terima kasih sudah hadir dan menemani perjalanan sepanjang tahun 2026 ini. Setiap langkah, cerita sederhana, dan tawa yang terbagi membuat tahun ini terasa jauh lebih hangat dan berarti.",
+    "Hey baby,",
   para2:
-    "Dari momen pertama yang manis sampai hari-hari paling spontan dan tak terduga, semua kenangan kecil itu selalu punya tempat istimewa. Terima kasih untuk hal-hal kecil, perhatian tulus, dan kesabaran yang selalu bikin nyaman.",
+    "Thank you for being part of my life and making these past 8 months such a beautiful chapter for me. As we celebrate our 8 month together and welcome another year, I just want you to know how grateful I am that we're still here, still choosing each other, and still writing our little story together. I know these past months haven't always been easy. We've had our fair share of misunderstandings, difficult moments, and times when things almost came to an end. But somehow, we made it through them, and I'm thankful that we didn't let those moments become the end of our story. I also know that I've made mistakes along the way, and there are still so many things I need to learn. I'm sorry for the times I may have hurt you or failed to understand you the way I should have.",
   para3:
-    "Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, dan mimpi yang satu per satu terwujud. Mari kita buka lembaran baru ini dengan senyum dan cerita yang lebih indah lagi.",
-  signature: "Always yours",
+    "I want you to know that I'm not expecting us to be perfect. I just want us to keep learning, growing, and understanding each other a little better every day. I'll always try to become someone who listens more, understands you better, and loves you in ways that make you feel appreciated. I hope we can build a happier relationship together. No matter how many things we still have to figure out, I hope we never stop making the effort to understand one another.",
+  para4:
+  "Happy 8th Mensivesarry and Happy New Year, my favorite home. I hope this new chapter brings us more laughter, more sweet moments, and countless memories that we'll get to look back on someday. I don't know exactly what the future holds, but I know I'd love to spend more of it with you. I love you, bebe ♡",
+    signature: "Always yours, Rei",
 };
 
 // ===== BACKGROUND MUSIC: FADE IN & FADE OUT =====
@@ -449,11 +452,12 @@ function resetFinalLetterText() {
   s3Para1.textContent = "";
   s3Para2.textContent = "";
   s3Para3.textContent = "";
+  s3Para4.textContent = "";
   s3Signature.textContent = "";
   s3Divider.classList.remove("show");
   s3SignatureWrap.classList.remove("show");
 
-  [s3Salutation, s3Para1, s3Para2, s3Para3, s3Signature].forEach((el) => {
+  [s3Salutation, s3Para1, s3Para2, s3Para3, s3Para4, s3Signature].forEach((el) => {
     el.classList.remove("typing-cursor");
   });
 }
@@ -515,9 +519,13 @@ async function startFinalLetterTyping() {
   if (!ok4) return;
   await new Promise((r) => setTimeout(r, 360));
 
-  s3SignatureWrap.classList.add("show");
-  const ok5 = await typeText(s3Signature, FINAL_LETTER_CONTENT.signature, 58, currentRun);
+  const ok5 = await typeText(s3Para4, FINAL_LETTER_CONTENT.para4, 30, currentRun);
   if (!ok5) return;
+  await new Promise((r) => setTimeout(r, 360));
+
+  s3SignatureWrap.classList.add("show");
+  const ok6 = await typeText(s3Signature, FINAL_LETTER_CONTENT.signature, 58, currentRun);
+  if (!ok6) return;
 
   playConfettiChimeSound();
   spawnConfetti(s3ConfettiLayer, ["#F7DAD9", "#FBF2C0", "#FFF8E7", "#6F4E37"], 56);
